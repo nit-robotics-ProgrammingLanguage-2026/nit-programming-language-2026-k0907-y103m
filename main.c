@@ -1,30 +1,69 @@
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
-#include <ctype.h>
-
+ 
 int is_palindrome(char str[]);
-
+ 
 int main(void)
 {
-    char str[100];
+    char str[128];
     if (fgets(str, sizeof(str), stdin) != NULL)
     {
-        // 改行文字を除去
         str[strcspn(str, "\r\n")] = '\0';
         if (is_palindrome(str))
         {
-            printf("OK");
+            printf("OK\n");
         }
         else
         {
-            printf("NG");
+            printf("NG\n");
         }
     }
     return 0;
 }
-
+ 
 int is_palindrome(char str[])
 {
-    /* TODO: 大文字小文字同一視・英数字以外無視の回文判定 */
-    return 0;
+    int left = 0;
+    int right = 0;
+ 
+    while (str[right] != '\0')
+    {
+        right++;
+    }
+    right--;
+ 
+    while (left < right)
+    {
+        while (left < right && !isalnum((unsigned char)str[left]))
+        {
+            left++;
+        }
+        while (left < right && !isalnum((unsigned char)str[right]))
+        {
+            right--;
+        }
+ 
+        if (left < right)
+        {
+            unsigned char c1 = (unsigned char)str[left];
+            unsigned char c2 = (unsigned char)str[right];
+            if (c1 >= 'A' && c1 <= 'Z')
+            {
+                c1 = (unsigned char)(c1 - 'A' + 'a');
+            }
+            if (c2 >= 'A' && c2 <= 'Z')
+            {
+                c2 = (unsigned char)(c2 - 'A' + 'a');
+            }
+            if (c1 != c2)
+            {
+                return 0;
+            }
+            left++;
+            right--;
+        }
+    }
+ 
+    return 1;
 }
